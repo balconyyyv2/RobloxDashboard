@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">roblox.com</domain>
+        <domain includeSubdomains="true">apis.roblox.com</domain>
+        <domain includeSubdomains="true">users.roblox.com</domain>
+        <domain includeSubdomains="true">economy.roblox.com</domain>
+        <domain includeSubdomains="true">avatar.roblox.com</domain>
+        <domain includeSubdomains="true">friends.roblox.com</domain>
+        <domain includeSubdomains="true">groups.roblox.com</domain>
+        <domain includeSubdomains="true">inventory.roblox.com</domain>
+        <domain includeSubdomains="true">auth.roblox.com</domain>
+    </domain-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

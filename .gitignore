@@ -1,0 +1,54 @@
+# Gradle
+.gradle/
+build/
+*/build/
+*/build.gradle.kts.d/
+
+# Local configuration
+local.properties
+*.local.properties
+
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Android
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+*.o
+*.so
+
+# Generated
+generated/
+*.generated.java
+*.generated.kt
+
+# Test
+test-results/
+coverage/
+
+# Release
+release/
+*.keystore
+*.jks
+keystore.properties
+
+# KSP
+*.kotlin_metadata
+
+# Logs
+*.log
+
+# Cache
+.caches/

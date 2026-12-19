@@ -1,0 +1,53 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    ROBLOX DASHBOARD — TERMUX QUICK START                     ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+COPY-PASTE THIS ENTIRE BLOCK INTO TERMUX (one time setup):
+
+──────────────────────────────────────────────────────────────────────────────
+pkg update && pkg upgrade -y && \
+pkg install -y openjdk-17 gradle android-tools git wget unzip python3 && \
+cd ~ && \
+git clone https://github.com/YOUR_USERNAME/RobloxDashboard.git && \
+cd RobloxDashboard && \
+chmod +x gradlew && \
+export ANDROID_HOME=$PREFIX/opt/android-sdk && \
+export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools && \
+yes | sdkmanager --licenses && \
+./gradlew --version && \
+./gradlew assembleDebug && \
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+──────────────────────────────────────────────────────────────────────────────
+
+REPLACE: https://github.com/YOUR_USERNAME/RobloxDashboard.git
+         → Your actual repo URL, OR skip git clone and copy folder to ~/RobloxDashboard
+
+──────────────────────────────────────────────────────────────────────────────
+AFTER FIRST BUILD — JUST RUN THIS TO UPDATE:
+──────────────────────────────────────────────────────────────────────────────
+cd ~/RobloxDashboard && ./gradlew assembleDebug && adb install -r app/build/outputs/apk/debug/app-debug.apk
+──────────────────────────────────────────────────────────────────────────────
+
+═══════════════════════════════════════════════════════════════════════════════
+KEY FILES TO REMEMBER:
+═══════════════════════════════════════════════════════════════════════════════
+• Project:          ~/RobloxDashboard
+• Debug APK:        ~/RobloxDashboard/app/build/outputs/apk/debug/app-debug.apk
+• Build log:        ~/.gradle/daemon/*/gradle.log (if daemon stuck)
+• Keystore (release): ~/RobloxDashboard/my-release-key.jks (you create)
+
+═══════════════════════════════════════════════════════════════════════════════
+COMMON FIXES:
+═══════════════════════════════════════════════════════════════════════════════
+• "SDK not found"     → export ANDROID_HOME=$PREFIX/opt/android-sdk
+• "License not accepted" → yes | sdkmanager --licenses
+• "Out of memory"     → echo "org.gradle.jvmargs=-Xmx2048m" >> gradle.properties
+• "Java version"      → Must be JDK 17 (java -version to check)
+• "Device not found"  → Enable USB debugging + "Install unknown apps" for Termux
+
+═══════════════════════════════════════════════════════════════════════════════
+DOCS:
+═══════════════════════════════════════════════════════════════════════════════
+• README.md         → Project overview, architecture, PC build
+• TERMUX_BUILD.md   → Detailed Termux guide (this file's long version)
+• CHAT_LOG.md       → Design decisions, API endpoints, limitations

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="database" path="roblox_dashboard.db" />
+    <include domain="sharedpref" path="roblox_dashboard_secure_prefs.xml" />
+    <exclude domain="sharedpref" path="roblox_dashboard_secure_prefs.xml" />
+</full-backup-content>
